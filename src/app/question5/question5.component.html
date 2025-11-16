@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <div>
+    <p>
+      ben bu işlemi önceden sqlde kullanmadım mesela DATEDIFF gibi hazır bir fonksiyon var sqlde,
+      onu internette araştırdım öyle yaptım.
+    </p>
+  </div>
+  <pre><code>
+SELECT
+    StudentID,
+    Ad,
+    Soyad,
+    (Yariyil1NotOrt + Yariyil2NotOrt) / 2.0 AS OrtalamaNot
+FROM Students
+WHERE
+    Il = 'İstanbul'
+    AND Mezun = 1
+    AND DATEDIFF(YEAR, DogumTarihi, GETDATE()) BETWEEN 20 AND 24;
+</code></pre>
+</div>

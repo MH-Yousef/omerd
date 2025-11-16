@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <!-- birim fiyatı -->
+  <div>
+    <label>Birim Fiyatı: </label>
+    <input id="price" value="100" onchange="calculateTotals()" />
+  </div>
+
+  <!-- Miktar -->
+  <div>
+    <label for="quantity">Miktar:</label>
+    <input type="number" id="quantity" value="1" min="1" onchange="calculateTotals()" />
+  </div>
+  <!-- Toplam Tutar (read-only) -->
+  <div>
+    <label for="total">Toplam Tutar:</label>
+    <input type="text" id="total" value="100" readonly />
+  </div>
+
+  <!-- İndirim (%) -->
+  <div>
+    <label for="discount">İndirim (%):</label>
+    <input type="number" id="discount" value="0" min="0" max="100" onchange="calculateTotals()" />
+  </div>
+
+  <!-- İndirim Tutarı -->
+  <div>
+    <label for="discountAmount">İndirim Tutarı:</label>
+    <input type="text" id="discountAmount" value="0" onchange="calculateTotals()" />
+  </div>
+  <!-- İndirimli Toplam Tutar (read-only) -->
+  <div>
+    <label for="discountedTotal">İndirimli Toplam Tutar:</label>
+    <input type="text" id="discountedTotal" value="100" readonly />
+  </div>
+
+  <!-- KDV (%) -->
+  <div>
+    <label for="vat">KDV (%):</label>
+    <input type="number" id="vat" value="18" min="0" max="100" onchange="calculateTotals()" />
+  </div>
+
+  <!-- KDV Tutarı -->
+  <div>
+    <label for="vatAmount">KDV Tutarı:</label>
+    <input type="text" id="vatAmount" value="18" onchange="calculateTotals()" />
+  </div>
+  <!-- KDV'li Toplam Tutar (read-only) -->
+  <div>
+    <label for="totalWithVat">KDV'li Toplam Tutar:</label>
+    <input type="text" id="totalWithVat" value="118" readonly />
+  </div>
+
+</div>

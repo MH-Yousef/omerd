@@ -1,0 +1,23 @@
+@if (!isLoginPage()) {
+  <div class="offcanvas offcanvas-start show" data-bs-backdrop="static" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel" aria-controls="staticBackdrop">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasLabel">Menü</h5>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="nav flex-column">
+        <a class="nav-link" routerLink="/question3" routerLinkActive="active">Soru 3</a>
+        <a class="nav-link" routerLink="/question4" routerLinkActive="active">Soru 4</a>
+        <a class="nav-link" routerLink="/question5" routerLinkActive="active">Soru 5</a>
+        <a class="nav-link" routerLink="/question6" routerLinkActive="active">Soru 6</a>
+        <a class="nav-link" routerLink="/question7" routerLinkActive="active">Soru 7</a>
+        <a class="nav-link" routerLink="/question8" routerLinkActive="active">Soru 8</a>
+        <hr class="my-3">
+        <button class="btn btn-danger w-100" (click)="logout()">Çıkış Yap</button>
+      </nav>
+    </div>
+  </div>
+}
+
+<div [class.content-area]="!isLoginPage()" [class.login-area]="isLoginPage()">
+  <router-outlet></router-outlet>
+</div>

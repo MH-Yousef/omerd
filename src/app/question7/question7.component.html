@@ -1,0 +1,307 @@
+<div class="container mt-4">
+  <!-- Siparişler Bölümü -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            @if (showOrderList()) {
+            <i class="bi bi-list-check"></i> Siparişlerim } @else {
+            <i class="bi bi-file-text"></i> Sipariş Detayı }
+          </h4>
+        </div>
+        <div class="card-body bg-primary">
+          @if (showOrderList()) {
+          <!-- Sipariş Listesi -->
+          @if (orders().length === 0) {
+          <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Henüz siparişiniz bulunmamaktadır.
+          </div>
+          } @else {
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>ID</th>
+                  <th>Müşteri Adı</th>
+                  <th>Kullanıcı</th>
+                  <th>Toplam Tutar</th>
+                  <th>Tarih</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (order of orders(); track order.id) {
+                <tr>
+                  <td>
+                    <strong>#{{ order.id }}</strong>
+                  </td>
+                  <td>{{ order.customerName }}</td>
+                  <td>
+                    <span class="badge bg-secondary">{{ order.username }}</span>
+                  </td>
+                  <td>
+                    <strong class="text-success">{{ order.totalAmount | currency : 'USD' }}</strong>
+                  </td>
+                  <td>{{ order.orderDate | date : 'short' }}</td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-info me-2"
+                      (click)="viewOrderDetail(order.id)"
+                      title="Detay Gör"
+                    >
+                      <i class="bi bi-eye"></i> Detay
+                    </button>
+                    <button
+                      class="btn btn-sm btn-danger"
+                      (click)="deleteOrder(order.id)"
+                      title="Sil"
+                    >
+                      sil
+                    </button>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          } } @else {
+          <!-- Sipariş Detayı -->
+          @if (selectedOrder()) {
+          <div>
+            <button class="btn btn-secondary mb-3" (click)="backToOrderList()">
+              <i class="bi bi-arrow-left"></i> Geri Dön
+            </button>
+
+            <div class="row">
+              <div class="col-md-6">
+                <h5>Sipariş Bilgileri</h5>
+                <ul class="list-group mb-3">
+                  <li class="list-group-item">
+                    <strong>Sipariş ID:</strong> #{{ selectedOrder().id }}
+                  </li>
+                  <li class="list-group-item">
+                    <strong>Müşteri:</strong> {{ selectedOrder().customerName }}
+                  </li>
+                  <li class="list-group-item">
+                    <strong>Tarih:</strong> {{ selectedOrder().orderDate | date : 'medium' }}
+                  </li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <h5>Ürünler</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th>Ürün</th>
+                        <th>Fiyat</th>
+                        <th>Adet</th>
+                        <th>Toplam</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (item of selectedOrder().orderItems; track item.productId) {
+                      <tr>
+                        <td>{{ item.productName }}</td>
+                        <td>{{ item.unitPrice | currency : 'USD' }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.unitPrice * item.quantity | currency : 'USD' }}</td>
+                      </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          } }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ürün Listesi Bölümü -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header  text-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-box-seam"></i> Ürün Listesi</h4>
+            @if (selectedProducts().length > 0) {
+            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#orderModal">
+              <i class="bi bi-cart-plus"></i> Sipariş Ekle ({{ selectedProducts().length }} ürün)
+            </button>
+            }
+          </div>
+        </div>
+        <div class="card-body ">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (product of products(); track product.id) {
+                <tr [class.table-success]="isProductSelected(product.id)">
+                  <td>{{ product.id }}</td>
+                  <td>{{ product.name }}</td>
+                  <td>
+                    <strong>{{ product.price | currency : 'USD' }}</strong>
+                  </td>
+                  <td>
+                    <span>{{ product.stock }} </span>
+                  </td>
+                  <td>
+                    @if (isProductSelected(product.id)) {
+                    <button class="btn btn-sm btn-success" (click)="addToOrder(product)">
+                      <i class="bi bi-check-circle"></i> Seçildi (+)
+                    </button>
+                    } @else {
+                    <button class="btn btn-sm btn-primary" (click)="addToOrder(product)">
+                      <i class="bi bi-plus-circle"></i> Seç
+                    </button>
+                    }
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sipariş Modal -->
+<div
+  class="modal fade"
+  id="orderModal"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="orderModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="orderModalLabel">Yeni Sipariş Ekle</h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          (click)="resetForm()"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <!-- Kullanıcı Bilgisi -->
+          <div class="mb-3">
+            <label for="username" class="form-label">Kullanıcı Adı</label>
+            <input type="text" class="form-control" id="username" [value]="username()" disabled />
+          </div>
+
+          <!-- Müşteri Adı -->
+          <div class="mb-3">
+            <label for="customerName" class="form-label">Müşteri Adı *</label>
+            <input
+              type="text"
+              class="form-control"
+              id="customerName"
+              [value]="customerName()"
+              (input)="updateCustomerName($any($event.target).value)"
+              placeholder="Müşteri adını girin"
+              required
+            />
+          </div>
+
+          <!-- Seçilen Ürünler -->
+          <div class="mb-3">
+            <h6>Seçilen Ürünler</h6>
+            @if (selectedProducts().length === 0) {
+            <div class="alert alert-info">Henüz ürün seçilmedi. Listeden ürün seçiniz.</div>
+            } @else {
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Ürün</th>
+                    <th>Fiyat</th>
+                    <th>Adet</th>
+                    <th>Toplam</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of selectedProducts(); track item.productId) {
+                  <tr>
+                    <td>{{ item.productName }}</td>
+                    <td>{{ item.unitPrice | currency : 'USD' }}</td>
+                    <td>
+                      <input
+                        type="number"
+                        class="form-control form-control-sm"
+                        style="width: 80px"
+                        [value]="item.quantity"
+                        (input)="updateQuantity(item.productId, +$any($event.target).value)"
+                        min="1"
+                      />
+                    </td>
+                    <td>{{ item.unitPrice * item.quantity | currency : 'USD' }}</td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-danger"
+                        (click)="removeFromOrder(item.productId)"
+                      >
+                        ✕
+                      </button>
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3" class="text-end"><strong>Toplam Tutar:</strong></td>
+                    <td colspan="2">
+                      <strong>{{ getTotalAmount() | currency : 'USD' }}</strong>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            }
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+          (click)="resetForm()"
+        >
+          İptal
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="submitOrder()"
+          [disabled]="!customerName() || selectedProducts().length === 0"
+        >
+          Sipariş Ekle
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
